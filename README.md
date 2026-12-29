@@ -18,4 +18,4 @@ No requiere dependencias ni compilación. Desde la carpeta raíz: `python -m htt
 
 ## Demo
 
-https://soniam08.github.io/pocket-shelf/
+La demo se integra en El estudio de Sonia, su portfolio frontend; no se publica como sitio independiente.
