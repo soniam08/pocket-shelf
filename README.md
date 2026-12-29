@@ -1,0 +1,21 @@
+# PocketShelf
+
+Biblioteca personal en JavaScript, HTML y CSS, desarrollada por Sonia Martínez.
+
+- Añadir, editar, eliminar y buscar libros.
+- Valoraciones por corazones, reseñas y frases favoritas.
+- Portadas por género, color o imagen propia.
+- Datos guardados únicamente en el almacenamiento local de tu navegador. Los libros iniciales son ficticios.
+- Catálogo de publicaciones de la autora con enlaces a Amazon. Solo muestra portadas frontales, no interiores ni archivos completos.
+
+## Ejecutar
+
+No requiere dependencias ni compilación. Desde la carpeta raíz: `python -m http.server 8000`, y abre `http://localhost:8000`.
+
+## Pruebas
+
+`node --test tests/app.test.js`
+
+## Demo
+
+https://soniam08.github.io/pocket-shelf/
