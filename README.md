@@ -19,3 +19,7 @@ No requiere dependencias ni compilación. Desde la carpeta raíz: `python -m htt
 ## Demo
 
 La demo se integra en El estudio de Sonia, su portfolio frontend; no se publica como sitio independiente.
+
+## Organización
+
+`books.js` contiene la lógica pura de búsqueda, filtros, datos y validación de portadas. `app.js` gestiona el estado de la interfaz, el formulario y el guardado local. Las pruebas ejercitan el modelo sin navegador.

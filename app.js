@@ -1,21 +1,7 @@
 "use strict";
-const labels={want:"Por leer",reading:"Leyendo",done:"Leído"};
-const normalize=value=>value.normalize("NFD").replace(/\p{Diacritic}/gu,"").toLowerCase().trim();
-const matches=(book,search,state)=>(!state||book.state===state)&&(!search||normalize(book.title+" "+book.author).includes(normalize(search)));
-const examples=[
-{id:"demo-1",title:"La luz de la ventana",author:"Inés Niebla",state:"reading",rating:0,review:"",quote:"",color:0},
-{id:"demo-2",title:"Un mapa de hojas",author:"Nora del Bosque",state:"done",rating:4,review:"Lo leí a ratitos, como si fueran pequeñas postales.",quote:"Las cosas pequeñas también saben cambiar el rumbo.",color:1},
-{id:"demo-3",title:"Donde guardamos el verano",author:"Eva Bruma",state:"want",rating:0,review:"",quote:"",color:2},
-{id:"demo-4",title:"Té para dos jardines",author:"Mara Cal",state:"done",rating:5,review:"Ideal para una tarde tranquila.",quote:"",color:3},{"id": "demo-5", "title": "La casa de los pájaros", "author": "Clara Alba", "state": "want", "rating": 0, "review": "", "quote": "", "color": 0},{"id": "demo-6", "title": "Las cartas de Iris", "author": "Inés Ríos", "state": "reading", "rating": 0, "review": "", "quote": "", "color": 1},{"id": "demo-7", "title": "El puente de piedra", "author": "Nora Sol", "state": "done", "rating": 4, "review": "", "quote": "", "color": 2},{"id": "demo-8", "title": "Una noche en Kioto", "author": "Lía Paz", "state": "want", "rating": 0, "review": "", "quote": "", "color": 3},{"id": "demo-9", "title": "Cantos de agua", "author": "Clara Alba", "state": "done", "rating": 5, "review": "", "quote": "", "color": 0},{"id": "demo-10", "title": "El jardín invisible", "author": "Mara Cal", "state": "want", "rating": 0, "review": "", "quote": "", "color": 1},{"id": "demo-11", "title": "Los mapas del silencio", "author": "Inés Ríos", "state": "reading", "rating": 0, "review": "", "quote": "", "color": 2},{"id": "demo-12", "title": "La luz de octubre", "author": "Lía Paz", "state": "done", "rating": 4, "review": "", "quote": "", "color": 3}
-];
-const coverStyles=["romance","fantasia","drama","terror","misterio","ciencia-ficcion","aventura","historica"];
-const legacyStyles={landscape:"aventura",botanical:"romance",classic:"historica",celestial:"fantasia"};
-const defaultStyles=["aventura","romance","drama","fantasia","historica","misterio","ciencia-ficcion","terror"];
-const safeColor=value=>Number.isInteger(value)&&value>=0&&value<=7?value:0;
-const safeStyle=(style,color)=>coverStyles.includes(style)?style:Object.hasOwn(legacyStyles,style)?legacyStyles[style]:defaultStyles[safeColor(color)];
-const safeImage=value=>typeof value==="string"&&value.length<=280000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(value)?value:"";
-const tidy=x=>Array.isArray(x)?x.filter(b=>b&&typeof b.id==="string"&&typeof b.title==="string"&&typeof b.author==="string"&&Object.hasOwn(labels,b.state)).map(b=>({...b,rating:Number.isInteger(b.rating)&&b.rating>=0&&b.rating<=5?b.rating:0,review:typeof b.review==="string"?b.review:"",quote:typeof b.quote==="string"?b.quote:"",color:safeColor(b.color),coverStyle:safeStyle(b.coverStyle,b.color),coverImage:safeImage(b.coverImage)})):null;
-if(typeof module!=="undefined") module.exports={normalize,matches,tidy,examples,safeColor,safeStyle,safeImage};
+const model=typeof module!=="undefined"?require("./books.js"):globalThis.PocketShelfModel;
+const {labels,normalize,matches,tidy,examples,safeColor,safeStyle,safeImage}=model;
+if(typeof module!=="undefined") module.exports=model;
 if(typeof document!=="undefined"){
 const $=id=>document.getElementById(id);
 const fixture=new URLSearchParams(location.search).has("ejemplo-amplio");
@@ -34,7 +20,7 @@ function save(message,next=books){
   try{if(readingError)throw Error();localStorage.setItem(key,JSON.stringify(next));$("status").textContent=message;return true}
   catch{$("status").textContent="No se ha podido guardar. Los datos anteriores se mantienen.";return false}
 }
-function makeCover(book,type){
+function makeCover(book){
   const color=safeColor(book.color),style=safeStyle(book.coverStyle,color),image=safeImage(book.coverImage);
   const cover=node("span","","book-cover color-"+color+" style-"+style);
   cover.setAttribute("aria-hidden","true");
@@ -46,9 +32,9 @@ function makeCover(book,type){
   svg.setAttribute("viewBox","0 0 160 105");svg.setAttribute("class","cover-motif");svg.setAttribute("aria-hidden","true");use.setAttribute("href","./covers/motifs.svg#"+style);svg.append(use);cover.append(title,svg,author);return cover;
 }
 const filteredBooks=()=>books.filter(b=>matches(b,$("search").value,$("filter").value));
-const visibleBooks=()=>{const found=filteredBooks();return allMode?found:found.slice(0,4)};
+
 function render(){
-  const found=filteredBooks(),chosen=visibleBooks(),previous=document.activeElement?.dataset.book;
+  const found=filteredBooks(),chosen=allMode?found:found.slice(0,4),previous=document.activeElement?.dataset.book;
   rack.replaceChildren();shelfButtons.clear();
   $("surprise").disabled=!found.length;
   $("count").textContent=(chosen.length<found.length?chosen.length+" de "+found.length:chosen.length)+" "+(chosen.length===1?"libro":"libros");
@@ -69,7 +55,7 @@ function render(){
     const meta=node("span","","book-meta");
     const state=node("span",labels[book.state],"state "+book.state);meta.append(state);
     if(book.rating){const rating=node("span","♥ "+book.rating+"/5","rating");rating.setAttribute("aria-label",ratingText(book.rating));meta.append(rating)}
-    details.append(meta);button.append(makeCover(book,"cover"),details);row.append(button);rack.append(row);shelfButtons.set(book.id,button);
+    details.append(meta);button.append(makeCover(book),details);row.append(button);rack.append(row);shelfButtons.set(book.id,button);
   }
   if(previous)shelfButtons.get(previous)?.focus({preventScroll:true});
 }
@@ -88,7 +74,7 @@ let draftCoverImage="",uploadGeneration=0,uploading=false;
 function displayCover(book,live=false){
   const preview=$("detail-cover");preview.replaceChildren();preview.hidden=!book;
   if(book){
-    preview.append(makeCover(book,"cover"));
+    preview.append(makeCover(book));
     if(live)preview.append(node("p","Vista previa","preview-caption"));
   }
 }
