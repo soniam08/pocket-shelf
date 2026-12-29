@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head><script>if(new URLSearchParams(location.search).get("preview")==="1")document.documentElement.classList.add("thumbnail-preview")</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><meta name="description" content="Biblioteca personal editable con portadas personalizadas, reseñas y valoraciones."><title>PocketShelf · Mi biblioteca</title><link rel="stylesheet" href="./editorial.css?v=4"></head>
+<body>
+<a class="skip" href="#library">Saltar a la biblioteca</a>
+<header class="mast"><div class="wrap mast-inner"><a class="back-home" id="back-home" href="https://github.com/soniam08/pocket-shelf" target="_blank" rel="noopener noreferrer">Código</a><a href="#library" class="brand">Pocket<span>Shelf</span></a><nav aria-label="Secciones"><a href="#library">Mi biblioteca</a><a href="#published">Libros publicados</a></nav><button id="lamp" class="mode-button" type="button" aria-pressed="false">Modo lectura</button></div></header>
+<main class="wrap">
+<section class="library" id="library" aria-labelledby="shelf-title">
+  <div class="section-top">
+    <div><p class="eyebrow">Cuaderno de lecturas</p><h1 id="shelf-title">Mi biblioteca</h1><p class="section-description">Organiza lo que lees y conserva las frases que quieres recordar.</p></div>
+    <button class="primary new-button" id="new" type="button"><span aria-hidden="true">＋</span> Añadir libro</button>
+  </div>
+  <div class="metrics" aria-label="Resumen de lecturas"><div><strong id="total-count">0</strong><span>En tu biblioteca</span></div><div><strong id="reading-count">0</strong><span>Leyendo</span></div><div><strong id="done-count">0</strong><span>Leídos</span></div></div>
+  <div class="controls">
+    <div class="toolbar"><label for="search">Buscar por título o autor<input id="search" type="search" placeholder="Busca un libro"></label><label for="filter">Estado de lectura<select id="filter"><option value="">Todos los estados</option><option value="want">Por leer</option><option value="reading">Leyendo</option><option value="done">Leído</option></select></label></div>
+    <button class="secondary surprise" id="surprise" type="button"><span aria-hidden="true">↗</span> Sorpréndeme</button>
+  </div>
+  <div class="shelf-heading"><p class="quiet" id="count" aria-live="polite"></p><span class="quiet demo-note">Colección de ejemplo, editable</span></div>
+  <ul id="shelf" class="shelf" aria-label="Libros de la biblioteca personal"></ul>
+  <p id="empty" class="empty" hidden></p>
+  <div class="shelf-bottom"><button class="text-button" id="show-all" type="button" aria-controls="shelf" aria-expanded="false">Ver toda la biblioteca</button><p id="status" role="status" class="msg"></p></div>
+  <aside class="bookmark" id="bookmark" hidden><div class="bookmark-label">Frase guardada</div><div><blockquote id="quote-pick"></blockquote><cite id="quote-book"></cite></div></aside>
+</section>
+<section class="published" id="published" aria-labelledby="published-title">
+ <div class="published-head"><div><p class="eyebrow">Creaciones de Sonia Martínez</p><h2 id="published-title">Mi muestrario de Amazon</h2><p class="section-description">Libros para colorear y diarios de sueños en tapa dura. Cada edición se muestra una sola vez.</p></div><span class="collection-note">Colección editorial</span></div>
+ <ul class="publication-grid">
+   <li class="publication"><div class="publication-paper autumn-paper"><img src="./covers/cozy-autumn.webp" alt="Portada de Cozy Autumn Coloring Book"></div><div class="publication-copy"><p class="publication-type">Para colorear · 21 ilustraciones</p><h3>Cozy Autumn</h3><div class="publication-actions"><a class="publication-link" href="https://www.amazon.es/dp/B0HTP6CXCB" target="_blank" rel="noopener noreferrer">Ver en Amazon ↗</a></div></div></li>
+   <li class="publication"><div class="publication-paper spring-paper"><img src="./covers/cozy-spring.webp" alt="Portada de Cozy Spring Coloring Book"></div><div class="publication-copy"><p class="publication-type">Para colorear · 40 ilustraciones</p><h3>Cozy Spring</h3><div class="publication-actions"><a href="https://www.amazon.es/dp/B0HXZQPBGG" target="_blank" rel="noopener noreferrer">Ver en Amazon ↗</a></div></div></li>
+   <li class="publication"><div class="publication-paper lavender-paper"><div class="front-cover"><img src="./covers/diario-lavanda.webp" alt="Portada lavanda del Diario de sueños, tapa dura"></div></div><div class="publication-copy"><p class="publication-type">Tapa dura · Español</p><h3>Diario de sueños</h3><div class="publication-actions"><a class="publication-link" href="https://www.amazon.es/dp/B0HY432J51" target="_blank" rel="noopener noreferrer">Ver en Amazon ↗</a></div></div></li>
+   <li class="publication"><div class="publication-paper midnight-paper"><div class="front-cover"><img src="./covers/dream-journal.webp" alt="Portada negra del Dream Journal, tapa dura"></div></div><div class="publication-copy"><p class="publication-type">Tapa dura · Inglés</p><h3>Dream Journal</h3><div class="publication-actions"><a href="https://www.amazon.com/dp/B0HXQYK883" target="_blank" rel="noopener noreferrer">Ver en Amazon ↗</a></div></div></li>
+ </ul>
+</section>
+</main>
+<footer class="wrap foot"><span>PocketShelf · proyecto personal</span><span>Las fichas y reseñas se guardan en este navegador. Los libros de ejemplo son ficticios; el muestrario de Sonia es independiente.</span></footer>
+<dialog id="dialog" aria-labelledby="dialog-title">
+<div class="drawer-header"><h2 id="dialog-title" tabindex="-1">Añadir libro</h2><button id="close-drawer" type="button" class="drawer-close" aria-label="Cerrar panel">×</button></div><div class="detail-layout"><div id="detail-cover" class="detail-cover" aria-hidden="true" hidden></div>
+<section id="read-view" class="dialog-view" hidden>
+  <div class="dialog-meta"><p id="read-author"></p><p id="read-state" class="state"></p></div>
+  <div id="read-rating" class="rating-line"></div>
+  <div class="read-field"><h3>Reseña</h3><p id="read-review"></p></div>
+  <div class="read-field"><h3>Frase favorita</h3><blockquote id="read-quote"></blockquote></div>
+  <div class="buttons"><button class="secondary" id="close-detail" type="button">Cerrar</button><button class="primary" id="edit-book" type="button">Editar</button></div>
+</section>
+<form id="form" hidden>
+<label>Título<input name="title" maxlength="70" required></label><label>Autoría<input name="author" maxlength="65" required></label>
+<div class="twocol"><label>Estado<select name="state"><option value="want">Por leer</option><option value="reading">Leyendo</option><option value="done">Leído</option></select></label></div><fieldset class="rating-editor"><legend>Valoración</legend><div class="heart-options"><label class="heart-option" data-heart="1"><input type="radio" name="rating" value="1" aria-label="1 corazón de 5"><span class="heart-mark" aria-hidden="true"></span></label><label class="heart-option" data-heart="2"><input type="radio" name="rating" value="2" aria-label="2 corazones de 5"><span class="heart-mark" aria-hidden="true"></span></label><label class="heart-option" data-heart="3"><input type="radio" name="rating" value="3" aria-label="3 corazones de 5"><span class="heart-mark" aria-hidden="true"></span></label><label class="heart-option" data-heart="4"><input type="radio" name="rating" value="4" aria-label="4 corazones de 5"><span class="heart-mark" aria-hidden="true"></span></label><label class="heart-option" data-heart="5"><input type="radio" name="rating" value="5" aria-label="5 corazones de 5"><span class="heart-mark" aria-hidden="true"></span></label><label class="heart-option clear"><input type="radio" name="rating" value="0" aria-label="Sin valorar" checked><span class="heart-mark" aria-hidden="true">Sin valorar</span></label></div><p class="rating-caption" id="edit-rating">Sin valorar</p></fieldset>
+<fieldset class="cover-editor">
+<legend>Personaliza la portada</legend>
+<p class="cover-help">Elige el color y el género o usa una foto de la portada real. La vista previa se actualiza al instante.</p>
+<fieldset class="cover-options"><legend>Color</legend><div class="palette-options">
+<label class="palette-option" data-color="0"><input type="radio" name="cover-color" value="0" aria-label="Azul porcelana" checked><span class="swatch color-0" aria-hidden="true"></span><span>Azul porcelana</span></label>
+<label class="palette-option" data-color="1"><input type="radio" name="cover-color" value="1" aria-label="Lavanda"><span class="swatch color-1" aria-hidden="true"></span><span>Lavanda</span></label>
+<label class="palette-option" data-color="2"><input type="radio" name="cover-color" value="2" aria-label="Rosa antiguo"><span class="swatch color-2" aria-hidden="true"></span><span>Rosa antiguo</span></label>
+<label class="palette-option" data-color="3"><input type="radio" name="cover-color" value="3" aria-label="Verde agua"><span class="swatch color-3" aria-hidden="true"></span><span>Verde agua</span></label>
+<label class="palette-option" data-color="4"><input type="radio" name="cover-color" value="4" aria-label="Marfil"><span class="swatch color-4" aria-hidden="true"></span><span>Marfil</span></label>
+<label class="palette-option" data-color="5"><input type="radio" name="cover-color" value="5" aria-label="Burdeos"><span class="swatch color-5" aria-hidden="true"></span><span>Burdeos</span></label>
+<label class="palette-option" data-color="6"><input type="radio" name="cover-color" value="6" aria-label="Azul noche"><span class="swatch color-6" aria-hidden="true"></span><span>Azul noche</span></label>
+<label class="palette-option" data-color="7"><input type="radio" name="cover-color" value="7" aria-label="Malva"><span class="swatch color-7" aria-hidden="true"></span><span>Malva</span></label>
+</div></fieldset>
+<fieldset class="cover-options"><legend>Género</legend><div class="style-options">
+<label class="style-option"><input type="radio" name="cover-style" value="romance" aria-label="Romance" checked><span class="style-mini"><svg aria-hidden="true" viewBox="0 0 160 105"><use href="covers/motifs.svg#romance"></use></svg>Romance</span></label>
+<label class="style-option"><input type="radio" name="cover-style" value="fantasia" aria-label="Fantasía"><span class="style-mini"><svg aria-hidden="true" viewBox="0 0 160 105"><use href="covers/motifs.svg#fantasia"></use></svg>Fantasía</span></label>
+<label class="style-option"><input type="radio" name="cover-style" value="drama" aria-label="Drama"><span class="style-mini"><svg aria-hidden="true" viewBox="0 0 160 105"><use href="covers/motifs.svg#drama"></use></svg>Drama</span></label>
+<label class="style-option"><input type="radio" name="cover-style" value="terror" aria-label="Terror"><span class="style-mini"><svg aria-hidden="true" viewBox="0 0 160 105"><use href="covers/motifs.svg#terror"></use></svg>Terror</span></label>
+<label class="style-option"><input type="radio" name="cover-style" value="misterio" aria-label="Misterio"><span class="style-mini"><svg aria-hidden="true" viewBox="0 0 160 105"><use href="covers/motifs.svg#misterio"></use></svg>Misterio</span></label>
+<label class="style-option"><input type="radio" name="cover-style" value="ciencia-ficcion" aria-label="Ciencia ficción"><span class="style-mini"><svg aria-hidden="true" viewBox="0 0 160 105"><use href="covers/motifs.svg#ciencia-ficcion"></use></svg>Ciencia ficción</span></label>
+<label class="style-option"><input type="radio" name="cover-style" value="aventura" aria-label="Aventura"><span class="style-mini"><svg aria-hidden="true" viewBox="0 0 160 105"><use href="covers/motifs.svg#aventura"></use></svg>Aventura</span></label>
+<label class="style-option"><input type="radio" name="cover-style" value="historica" aria-label="Histórica"><span class="style-mini"><svg aria-hidden="true" viewBox="0 0 160 105"><use href="covers/motifs.svg#historica"></use></svg>Histórica</span></label>
+</div></fieldset>
+<div class="upload-row"><label for="cover-file" class="upload-label">Subir imagen <span>JPG, PNG o WebP · máx. 8 MB</span></label><input id="cover-file" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="cover-upload-status"><button id="remove-cover" type="button" class="secondary" hidden>Quitar imagen</button></div>
+<p class="cover-help" id="cover-upload-status" role="status">No se envía ninguna imagen fuera de este dispositivo.</p>
+</fieldset>
+<label>Reseña <span>Opcional</span><textarea name="review" rows="3" maxlength="1400"></textarea></label>
+<label>Frase favorita <span>Opcional</span><textarea name="quote" rows="2" maxlength="450"></textarea></label>
+<p id="error" class="msg error" role="alert"></p>
+<div class="buttons"><button class="danger" id="remove" type="button" hidden>Quitar libro</button><button class="secondary" id="cancel" type="button">Cancelar</button><button class="primary" id="save-book" type="submit">Guardar ficha</button></div>
+</form></div>
+</dialog>
+
+<script src="./app.js?v=4"></script>
+</body></html>
